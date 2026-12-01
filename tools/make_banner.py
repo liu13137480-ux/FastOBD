@@ -1,8 +1,9 @@
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-SS = r"C:\Users\Administrator\Desktop\新建文件夹 (2)\FastOBD\docs\screenshots"
-OUT = r"C:\Users\Administrator\Desktop\新建文件夹 (2)\FastOBD\docs"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SS = os.path.join(ROOT, "docs", "screenshots")
+OUT = os.path.join(ROOT, "docs")
 MSYHBD = r"C:\Windows\Fonts\msyhbd.ttc"
 MSYH = r"C:\Windows\Fonts\msyh.ttc"
 BAHN = r"C:\Windows\Fonts\bahnschrift.ttf"

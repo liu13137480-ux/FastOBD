@@ -12,6 +12,8 @@
 [![Version](https://img.shields.io/badge/version-0.9.38-5ff3da.svg)](../../releases)
 [![Build](https://img.shields.io/badge/build-aapt2%20%2B%20javac%20%2B%20d8-1f6feb.svg)](build.sh)
 
+**[下载 APK](../../releases/latest)** · 3.0 MB · 免安装可试用（内置模拟数据，没有适配器也能看界面）
+
 ---
 
 ## 界面
