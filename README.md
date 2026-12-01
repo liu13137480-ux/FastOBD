@@ -1,57 +1,93 @@
-# FastOBD
+![FastOBD](docs/banner.png)
 
-**Android 车况仪表盘** —— 用一部旧手机或车机，把车的实时数据变成一块可自定义的仪表盘。
+# FastOBD · Android 车况仪表盘
 
-支持 OBD-II 适配器（蓝牙 / USB / Wi-Fi），横竖屏自适应，桌面悬浮栏，以及 0-50 / 0-100 / 0-150 加速测试。
+用一部旧手机、平板或车机，把车的实时数据变成一块**可自由排布的仪表盘**。
 
-> 纯手工构建，不依赖 Gradle。一个 `build.sh` 从源码直接出 APK。
+支持 OBD-II 适配器（蓝牙 / BLE / USB / Wi-Fi），横竖屏自适应，桌面悬浮栏，以及 0-50 / 0-100 / 0-150 加速测试。
+纯手工构建，不依赖 Gradle —— 一个 `build.sh` 从源码直接出 APK。
 
-![主界面](docs/screenshots/main-landscape.png)
+[![License](https://img.shields.io/badge/license-MIT-3ddc97.svg)](LICENSE)
+[![Android](https://img.shields.io/badge/Android-6.0%2B-3ddc84.svg)](https://developer.android.com)
+[![Version](https://img.shields.io/badge/version-0.9.38-5ff3da.svg)](../../releases)
+[![Build](https://img.shields.io/badge/build-aapt2%20%2B%20javac%20%2B%20d8-1f6feb.svg)](build.sh)
 
 ---
 
-## 功能
+## 界面
+
+<table>
+<tr>
+<td width="33%"><img src="docs/screenshots/main-landscape.png" alt="主界面"></td>
+<td width="33%"><img src="docs/screenshots/speed-landscape.png" alt="加速测试"></td>
+<td width="33%"><img src="docs/screenshots/settings-portrait.png" alt="设置页"></td>
+</tr>
+<tr>
+<td align="center"><b>实时数据仪表盘</b><br>卡片可拖拽、可换项、字号颜色全可调</td>
+<td align="center"><b>加速测试</b><br>圆环时速 + 大计时器，自动落成绩</td>
+<td align="center"><b>设置</b><br>连接 / 车辆 / 悬浮 / 显示 / 权限</td>
+</tr>
+</table>
+
+---
+
+## 它解决什么问题
+
+车机自带仪表只显示转速、车速、水温那几项，想看进气温度、点火提前角、变速箱油温、瞬时油耗，要么买几百上千的专用表，要么开手机 App 又不能同时导航。
+
+FastOBD 的做法是：**把一块旧安卓设备变成副屏仪表**，插上几十块钱的 ELM327，想要什么数据就摆什么卡片，能横能竖，还能浮在导航上面。
+
+- 数据来自车辆本身，不是估算
+- 不联网、不登录、不上传
+- 界面完全由自己排布，不是固定模板
+
+---
+
+## 核心功能
 
 ### 实时数据卡片
+
 - 内置 **97 项**可显示参数：转速、车速、冷却液温度、燃油液位、进气温度、点火提前角、电瓶电压、空燃比、氧传感器、变速箱油温等
 - 卡片可 **拖动排序**、**双击更换数据项**、长按编辑
-- 每张卡片右下角标注数据来源（OBD / 计算 / 传感器 / 车型库）
+- 每张卡片右下角标注数据来源（OBD / 计算 / 传感器 / 车型库），一眼看出这个数是不是"真读到的"
 - 字号 8–150 可调，图标 / 名称 / 数值 / 单位可分别设置，也可一键统一
 - 数值颜色、单位颜色、图标颜色、卡片底色、背景色全部可自定义
 
 ### 五种数据来源
+
 | 来源 | 说明 |
 |---|---|
-| 标准 OBD-II | SAE J1979 标准 PID，所有 2001 年后汽油车通用 |
+| 标准 OBD-II | SAE J1979 标准 PID，2001 年后汽油车通用 |
 | 厂商 Mode 22 | 车型库提供的品牌专有 PID |
 | 手机传感器 | 加速度计、陀螺仪、气压计、GNSS，可算俯仰 / 侧倾 / 坡度 / G 值 |
 | 计算值 | 瞬时油耗、百公里油耗、续航、功率估算 |
 | GPS | 车速、海拔、卫星数、定位精度 |
 
 ### 四种连接通道
-- **Bluetooth SPP**（经典蓝牙，多数 ELM327）
-- **Bluetooth LE**（HM-10 / Nordic UART）
-- **USB OTG**（CDC、CH340、CP2102、FTDI、PL2303）
-- **Wi-Fi**（IP + 端口）
 
-协议自动协商（ISO 15765 CAN / ISO 9141 / KWP），也可手动锁定 11/500、29/500 等。
+- **Bluetooth SPP** —— 经典蓝牙，多数 ELM327
+- **Bluetooth LE** —— HM-10 / Nordic UART
+- **USB OTG** —— CDC、CH340、CP2102、FTDI、PL2303
+- **Wi-Fi** —— IP + 端口
+
+协议自动协商（ISO 15765 CAN / ISO 9141 / KWP），也可手动锁定 11/500、29/500 等。连接日志会显示适配器实际采用的协议号，方便排查 NODATA。
 
 ### 加速测试
-![加速测试](docs/screenshots/speed-landscape.png)
 
-- 0-50 / 0-100 / 0-150 三档，长按可改区间
+- 0-50 / 0-100 / 0-150 三档，长按可改区间（想测 60-120 也行）
 - 5 秒倒数 + 蜂鸣提示，圆环实时速度 + 大计时器
-- 达到目标速度自动记录，按暂停停止计时
-- 历史成绩持久化，带日期时间，长按单条删除 / 长按标题清空
-- 只有真正跑到目标速度才落记录，不会产生假成绩
+- 达到目标速度自动记录；按暂停只冻结计时，**不会**产生假成绩
+- 历史成绩跨重启保留，带日期时间，长按单条删除 / 长按标题清空
 
 ### 桌面悬浮栏
+
 - 悬浮在任意界面之上，可拖动、可锁定
 - 锁定后完全穿透，点它不会挡住下面的按钮
 - 横向 / 竖向自适应，宽度支持整屏、比例、自适应三档
 - 显示项、前缀（图标 / 名称）、时间、贴边方式均可配置
 
 ### 其它
+
 - 故障码读取 / 清除（通用 P0/C0/B0/U0 码带中文释义）
 - CAN 总线监视与日志导出
 - 深色 / 浅色主题，主题色可自定义
@@ -62,13 +98,13 @@
 
 ## 支持的车型
 
-- **通用 OBD-II**：不选车型即可读取标准参数（所有汽油车通用）
+- **通用 OBD-II**：不选车型也能读标准参数，所有汽油车通用
 - **车型库**：覆盖 **166 个品牌 / 1304 个车型配置**，含大众、丰田、本田、比亚迪、吉利、长安、奇瑞、哈弗等主流品牌
-- 选择具体车型后，可读取该车的品牌专有 PID（如变速箱油温、DPF 状态等）
+- 选定具体车型后，可读取该车的品牌专有 PID（如变速箱油温、DPF 状态等）
+
+车型库结构见 [docs/vehicle-library.md](docs/vehicle-library.md)，数据覆盖情况见 [docs/coverage-report.md](docs/coverage-report.md)。
 
 > 车型库为社区整理的配置文件，不同年款、不同 ECU 可能与本表存在差异，实际可用项以车辆返回为准。
-
-![设置](docs/screenshots/settings-portrait.png)
 
 ---
 
@@ -120,9 +156,9 @@ Windows 用户也可以用 `build.ps1`（PowerShell 版）。
 FastOBD/
 ├── AndroidManifest.xml
 ├── build.sh / build.ps1        构建脚本（版本号在 build.sh 顶部）
-├── src/com/fastobd/app/        38 个 Java 源文件
+├── src/com/fastobd/app/        38 个 Java 源文件，约 2.2 万行
 ├── res/                        资源（图标为矢量 drawable）
-├── assets/dd2/                 车型与 PID 字典
+├── assets/dd2/                 车型与 PID 字典（166 品牌 / 1304 配置）
 │   ├── index.json              品牌 → 车型 → 组号
 │   └── g/<组号>.json.gz        组内 PID 定义
 ├── docs/                       数据说明与截图
@@ -150,7 +186,6 @@ FastOBD/
 - 显示的车辆数据仅供参考，**不能替代专业诊断设备或维修判断**
 - **请勿在驾驶过程中操作界面**，所有设置请在停车后进行
 - 因使用本软件导致的车辆故障、数据丢失或人身伤害，作者不承担责任
-- 通过非官方渠道刷写 ECU、修改车辆参数有风险，后果自负
 
 ## 隐私
 
