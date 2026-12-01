@@ -1,0 +1,30 @@
+# 构建产物
+dist/
+build/
+out/
+*.apk
+*.aab
+
+# 签名文件（含口令，绝不入库）
+*.jks
+*.keystore
+
+# IDE
+.idea/
+*.iml
+.gradle/
+
+# 本地环境与缓存
+.workbuddy/
+__pycache__/
+*.pyc
+*.log
+
+# 原始数据大文件（如需保留请手动删除本规则）
+docs/*.json
+docs/*.csv
+docs/final/
+
+# 系统
+.DS_Store
+Thumbs.db

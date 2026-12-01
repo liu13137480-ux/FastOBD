@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 方形圆角底：左上青绿到右下亮蓝，整体偏亮，不用深黑 -->
+    <path android:pathData="M30,4 H78 A26,26 0 0 1 104,30 V78 A26,26 0 0 1 78,104 H30 A26,26 0 0 1 4,78 V30 A26,26 0 0 1 30,4 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="4"
+                android:startY="4"
+                android:endX="104"
+                android:endY="104">
+                <item android:offset="0.0" android:color="#FF5BE8CF" />
+                <item android:offset="0.55" android:color="#FF32C5E8" />
+                <item android:offset="1.0" android:color="#FF3D8BF5" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 高光，让图标更有立体感 -->
+    <path android:pathData="M30,4 H78 A26,26 0 0 1 104,30 V42 C80,26 54,18 4,26 V30 A26,26 0 0 1 30,4 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="0"
+                android:endY="60">
+                <item android:offset="0.0" android:color="#4DFFFFFF" />
+                <item android:offset="1.0" android:color="#00FFFFFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 闪电 -->
+    <path
+        android:pathData="M64.5,13 L29.5,57.5 L50,57.5 L43.5,95 L78.5,49.5 L58,49.5 Z"
+        android:fillColor="#FFFFFF" />
+</vector>
